@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plasticor | Desechables y Productos para tu Negocio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1a1a1a; background: #f8fafc; overflow-x: hidden; }
+  header { background: #0a2f6c; color: white; padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); animation: slideDown 0.6s ease; }
+  @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  .logo-header { height: 48px; }
+  nav a { color: white; margin-left: 1.6rem; text-decoration: none; font-weight: 600; font-size: 0.95rem; position: relative; }
+  nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: #ffd700; transition: width 0.3s; }
+  nav a:hover::after { width: 100%; }
+  .hero { background: linear-gradient(135deg, #0a2f6c 0%, #163a8a 50%, #1a4a9c 100%); color: white; text-align: center; padding: 6rem 2rem 5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 50%); animation: float 10s infinite alternate; }
+  @keyframes float { from { transform: translate(0,0); } to { transform: translate(30px, -20px); } }
+  .hero-content { position: relative; z-index: 2; }
+  .hero img.logo-hero { height: 140px; margin-bottom: 1.2rem; background: white; border-radius: 20px; padding: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.3); animation: popIn 1s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes popIn { 0% { transform: scale(0.6) rotate(-5deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+  .hero h1 { font-size: 3.4rem; font-weight: 800; margin-bottom: 0.5rem; animation: fadeUp 0.8s ease 0.2s both; }
+  .hero p { font-size: 1.3rem; max-width: 650px; margin: 0 auto 2rem; line-height: 1.5; animation: fadeUp 0.8s ease 0.4s both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .btn { background: #25D366; color: white; padding: 1.1rem 2.8rem; border-radius: 50px; text-decoration: none; font-size: 1.1rem; font-weight: 700; display: inline-block; margin: 0.4rem; box-shadow: 0 6px 20px rgba(37,211,102,0.4); transition: all 0.3s ease; }
+  .btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 12px 30px rgba(37,211,102,0.55); }
+  section { padding: 5rem 2rem; max-width: 1200px; margin: auto; }
+  h2 { text-align: center; font-size: 2.6rem; margin-bottom: 2.5rem; color: #0a2f6c; font-weight: 800; }
+  h2::after { content: ''; display: block; width: 80px; height: 4px; background: linear-gradient(90deg, #e31c25, #ff6b6b); margin: 0.7rem auto 0; border-radius: 2px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.8rem; }
+  .gallery-item { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); animation: fadeUp 0.7s ease both; }
+  .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+  .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+  .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+  .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+  .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+  .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+  .gallery-item:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(0,0,0,0.14); }
+  .gallery-item img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s ease; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item h3 { padding: 1.1rem; color: #0a2f6c; text-align: center; font-weight: 700; }
+  .marquee { background: #0a2f6c; color: white; padding: 0.8rem 0; overflow: hidden; white-space: nowrap; margin: 2rem 0; }
+  .marquee-content { display: inline-block; animation: marquee 25s linear infinite; font-weight: 600; font-size: 1.1rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.4rem; }
+  .branch { background: white; padding: 1.4rem; border-left: 5px solid #e31c25; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s; }
+  .branch:hover { transform: translateY(-6px); }
+  footer { background: #0a2f6c; color: white; text-align: center; padding: 3rem 2rem; }
+  .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: #25D366; color: white; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; text-decoration: none; box-shadow: 0 6px 20px rgba(37,211,102,0.5); animation: bounce 2s infinite; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.jpg" alt="Plasticor" class="logo-header">
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#sucursales">Sucursales</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <img src="logo.jpg" alt="Logo Plasticor" class="logo-hero">
+    <h1>Plasticor</h1>
+    <p>Tu aliado en desechables, limpieza y productos para restaurantes y negocios</p>
+    <a href="https://wa.me/528136001440" class="btn">📱 Pedir por WhatsApp · 81 3600 1440</a>
+  </div>
+</section>
+<div class="marquee">
+  <div class="marquee-content">
+    Vasos · Platos · Bolsas · Cajas de Pizza · Toallas · Guantes · Desechables · Limpieza · Vasos · Platos · Bolsas · Cajas de Pizza · Toallas · Guantes · Desechables · Limpieza ·
+  </div>
+</div>
+<section id="productos">
+  <h2>Nuestros Productos</h2>
+  <div class="gallery">
+    <div class="gallery-item"><img src="toallas.jpg" alt="Papel higiénico"><h3>Papel Higiénico / Toallas</h3></div>
+    <div class="gallery-item"><img src="toallas-fapsa.jpg" alt="Toallas Fapsa"><h3>Toallas de Papel Fapsa</h3></div>
+    <div class="gallery-item"><img src="cajas-pizza.jpg" alt="Cajas pizza"><h3>Cajas para Pizza</h3></div>
+    <div class="gallery-item"><img src="vasos-dart.jpg" alt="Vasos Dart"><h3>Vasos Térmicos Dart</h3></div>
+    <div class="gallery-item"><img src="bolsas.jpg" alt="Bolsas"><h3>Bolsas de Plástico</h3></div>
+    <div class="gallery-item"><img src="guantes.jpg" alt="Guantes"><h3>Guantes de Protección</h3></div>
+  </div>
+</section>
+<section id="sucursales">
+  <h2>Nuestras 5 Sucursales</h2>
+  <div class="branches">
+    <div class="branch"><h3>1. Matriz</h3><p>Multicomercial GPE Bodega MX65</p></div>
+    <div class="branch"><h3>2. Centro Juárez</h3><p>Arturo B de la Garza 514</p></div>
+    <div class="branch"><h3>3. Central de Abastos</h3><p>Chapultepec Bodega 20</p></div>
+    <div class="branch"><h3>4. Pueblo Nuevo</h3><p>Río Pilón</p></div>
+    <div class="branch"><h3>5. Pilastra</h3><p>Pilastra 643A, Villas de San Miguel</p></div>
+  </div>
+</section>
+<section id="contacto" style="text-align:center; background:#fff; border-radius:20px; margin:2rem auto; max-width:800px;">
+  <h2>Contáctanos</h2>
+  <p style="font-size:1.5rem; margin-bottom:1.2rem;">📞 <strong>81 3600 1440</strong></p>
+  <a href="https://wa.me/528136001440" class="btn">💬 Escríbenos por WhatsApp</a>
+</section>
+<footer>
+  <p><strong>Plasticor</strong> – Siempre contigo</p>
+  <p style="margin-top:0.6rem; opacity:0.85;">Desechables, limpieza y productos para tu negocio</p>
+</footer>
+<a href="https://wa.me/528136001440" class="whatsapp-float" title="WhatsApp">💬</a>
+</body>
+</html>
